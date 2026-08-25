@@ -1,14 +1,15 @@
 from datetime import date, datetime
 from decimal import Decimal
-from enum import Enum
+from enum import StrEnum
 
-from sqlalchemy import Date, DateTime, Enum as SqlEnum, ForeignKey, Numeric, String, func
+from sqlalchemy import Date, DateTime, ForeignKey, Numeric, String, func
+from sqlalchemy import Enum as SqlEnum
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
 
 
-class TransactionType(str, Enum):
+class TransactionType(StrEnum):
     INCOME = "income"
     EXPENSE = "expense"
 

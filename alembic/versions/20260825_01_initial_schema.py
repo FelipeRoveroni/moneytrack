@@ -8,6 +8,7 @@ Create Date: 2026-08-25
 from collections.abc import Sequence
 
 import sqlalchemy as sa
+
 from alembic import op
 
 revision: str = "20260825_01"
@@ -51,4 +52,3 @@ def downgrade() -> None:
     sa.Enum(name="transaction_type").drop(op.get_bind(), checkfirst=True)
     op.drop_index("ix_categories_id", table_name="categories")
     op.drop_table("categories")
-

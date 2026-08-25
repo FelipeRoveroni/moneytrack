@@ -31,8 +31,8 @@ def create_transaction(payload: TransactionCreate, db: DatabaseSession) -> Trans
 @router.get("", response_model=list[TransactionResponse])
 def list_transactions(
     db: DatabaseSession,
-    transaction_type: TransactionType | None = Query(default=None, alias="type"),
-    category_id: int | None = Query(default=None, gt=0),
+    transaction_type: Annotated[TransactionType | None, Query(alias="type")] = None,
+    category_id: Annotated[int | None, Query(gt=0)] = None,
 ) -> list[Transaction]:
     query = select(Transaction)
 
@@ -43,4 +43,3 @@ def list_transactions(
 
     query = query.order_by(Transaction.occurred_on.desc(), Transaction.id.desc())
     return list(db.scalars(query))
-
