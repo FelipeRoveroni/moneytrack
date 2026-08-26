@@ -14,5 +14,9 @@ class Category(Base):
     color: Mapped[str | None] = mapped_column(String(7), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
 
-    transactions: Mapped[list["Transaction"]] = relationship(back_populates="category")  # noqa: F821
-
+    transactions: Mapped[list["Transaction"]] = relationship(  # noqa: F821
+        back_populates="category"
+    )
+    recurrence_rules: Mapped[list["RecurrenceRule"]] = relationship(  # noqa: F821
+        back_populates="category"
+    )

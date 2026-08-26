@@ -7,7 +7,13 @@ from sqlalchemy.pool import StaticPool
 from app.db.base import Base
 from app.db.session import get_db
 from app.main import app
-from app.models import Category, Transaction  # noqa: F401
+from app.models import (  # noqa: F401
+    Category,
+    RecurrenceException,
+    RecurrenceRule,
+    RecurrenceSchedule,
+    Transaction,
+)
 
 
 @pytest.fixture
@@ -35,4 +41,3 @@ def client(db_session: Session) -> TestClient:
     with TestClient(app) as test_client:
         yield test_client
     app.dependency_overrides.clear()
-
